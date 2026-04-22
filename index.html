@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel Adeleye Dashboard © 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Dashboard</h2>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-section="overview"><i class="fas fa-chart-pie"></i> Overview</a></li>
+                    <li><a href="#" class="nav-link" data-section="sales"><i class="fas fa-chart-line"></i> Sales</a></li>
+                    <li><a href="#" class="nav-link" data-section="customers"><i class="fas fa-users"></i> Customers</a></li>
+                    <li><a href="#" class="nav-link" data-section="reviews"><i class="fas fa-star"></i> Reviews</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Daniel Adeleye Dashboard © 2026</h1>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+            <div class="content">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="7d">Last 7 Days</button>
+                    <button class="filter-btn" data-filter="30d">Last 30 Days</button>
+                    <button class="filter-btn" data-filter="90d">Last 90 Days</button>
+                    <button class="filter-btn" data-filter="1y">Last Year</button>
+                </div>
+                <div class="kpis">
+                    <div class="kpi-card">
+                        <div class="kpi-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="kpi-content">
+                            <h4>Total Sales</h4>
+                            <p id="totalSales">$0</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon"><i class="fas fa-users"></i></div>
+                        <div class="kpi-content">
+                            <h4>Total Customers</h4>
+                            <p id="totalCustomers">0</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon"><i class="fas fa-star"></i></div>
+                        <div class="kpi-content">
+                            <h4>Average Rating</h4>
+                            <p id="avgRating">0.0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Sales Overview</h3>
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Customer Growth</h3>
+                        <canvas id="customersChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Review Ratings</h3>
+                        <canvas id="reviewsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <footer class="footer">
+        <p>&copy; 2026 Daniel Adeleye Dashboard. All rights reserved.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
