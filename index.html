@@ -3,94 +3,484 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daniel Adeleye Dashboard © 2026</title>
+    <title>BizDash — Business Analytics Dashboard</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <div class="container">
+    <div class="dashboard">
+        <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <h2>Dashboard</h2>
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>BizDash</span>
+                </div>
                 <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
+            
             <nav class="sidebar-nav">
                 <ul>
-                    <li><a href="#" class="nav-link active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
-                    <li><a href="#" class="nav-link" data-section="overview"><i class="fas fa-chart-pie"></i> Overview</a></li>
-                    <li><a href="#" class="nav-link" data-section="sales"><i class="fas fa-chart-line"></i> Sales</a></li>
-                    <li><a href="#" class="nav-link" data-section="customers"><i class="fas fa-users"></i> Customers</a></li>
-                    <li><a href="#" class="nav-link" data-section="reviews"><i class="fas fa-star"></i> Reviews</a></li>
+                    <li><a href="#" class="nav-link active" data-section="overview">
+                        <i class="fas fa-th-large"></i>
+                        <span>Dashboard</span>
+                    </a></li>
+                    <li><a href="#" class="nav-link" data-section="analytics">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </a></li>
+                    <li><a href="#" class="nav-link" data-section="reports">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Reports</span>
+                    </a></li>
+                    <li><a href="#" class="nav-link" data-section="customers">
+                        <i class="fas fa-users"></i>
+                        <span>Customers</span>
+                    </a></li>
+                    <li><a href="#" class="nav-link" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a></li>
                 </ul>
             </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">DA</div>
+                    <div class="user-info">
+                        <p class="user-name">Daniel Adeleye</p>
+                        <p class="user-role">Administrator</p>
+                    </div>
+                </div>
+            </div>
         </aside>
+
+        <!-- Main Content -->
         <main class="main-content">
+            <!-- Header -->
             <header class="header">
                 <div class="header-left">
                     <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
                         <i class="fas fa-bars"></i>
                     </button>
-                    <h1>Daniel Adeleye Dashboard © 2026</h1>
+                    <div class="page-title">
+                        <h1>Dashboard Overview</h1>
+                        <p class="page-subtitle">Welcome back, here's what's happening with your business</p>
+                    </div>
                 </div>
                 <div class="header-right">
-                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <div class="date-range-selector">
+                        <button class="date-btn active" data-range="7d">7 Days</button>
+                        <button class="date-btn" data-range="30d">30 Days</button>
+                        <button class="date-btn" data-range="90d">90 Days</button>
+                        <button class="date-btn" data-range="1y">1 Year</button>
+                    </div>
+                    <button class="icon-btn" id="refreshBtn" aria-label="Refresh data">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="icon-btn notification-btn" aria-label="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
                         <i class="fas fa-moon"></i>
                     </button>
                 </div>
             </header>
-            <div class="content">
-                <div class="filters">
-                    <button class="filter-btn active" data-filter="7d">Last 7 Days</button>
-                    <button class="filter-btn" data-filter="30d">Last 30 Days</button>
-                    <button class="filter-btn" data-filter="90d">Last 90 Days</button>
-                    <button class="filter-btn" data-filter="1y">Last Year</button>
+
+            <!-- Dashboard Content -->
+            <div class="content active" data-section="overview">
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <div class="kpi-icon revenue">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="kpi-trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>12.5%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-content">
+                            <h4>Total Revenue</h4>
+                            <p class="kpi-value" id="totalRevenue">$48,352</p>
+                            <p class="kpi-period">vs last period</p>
+                        </div>
+                        <div class="kpi-sparkline">
+                            <canvas id="revenueSparkline"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <div class="kpi-icon customers">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="kpi-trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>8.2%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-content">
+                            <h4>New Customers</h4>
+                            <p class="kpi-value" id="newCustomers">1,284</p>
+                            <p class="kpi-period">this month</p>
+                        </div>
+                        <div class="kpi-sparkline">
+                            <canvas id="customersSparkline"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <div class="kpi-icon mrr">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="kpi-trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>5.3%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-content">
+                            <h4>Monthly Recurring Revenue</h4>
+                            <p class="kpi-value" id="mrr">$12,450</p>
+                            <p class="kpi-period">MRR</p>
+                        </div>
+                        <div class="kpi-sparkline">
+                            <canvas id="mrrSparkline"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <div class="kpi-icon retention">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="kpi-trend negative">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>1.2%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-content">
+                            <h4>Customer Retention</h4>
+                            <p class="kpi-value" id="retention">94.8%</p>
+                            <p class="kpi-period">monthly</p>
+                        </div>
+                        <div class="kpi-sparkline">
+                            <canvas id="retentionSparkline"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <div class="kpi-icon aov">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="kpi-trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>3.8%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-content">
+                            <h4>Avg. Order Value</h4>
+                            <p class="kpi-value" id="aov">$67.50</p>
+                            <p class="kpi-period">per transaction</p>
+                        </div>
+                        <div class="kpi-sparkline">
+                            <canvas id="aovSparkline"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <div class="kpi-icon nrr">
+                                <i class="fas fa-redo"></i>
+                            </div>
+                            <div class="kpi-trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>7.1%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-content">
+                            <h4>Net Revenue Retention</h4>
+                            <p class="kpi-value" id="nrr">118%</p>
+                            <p class="kpi-period">annual</p>
+                        </div>
+                        <div class="kpi-sparkline">
+                            <canvas id="nrrSparkline"></canvas>
+                        </div>
+                    </div>
                 </div>
-                <div class="kpis">
-                    <div class="kpi-card">
-                        <div class="kpi-icon"><i class="fas fa-dollar-sign"></i></div>
-                        <div class="kpi-content">
-                            <h4>Total Sales</h4>
-                            <p id="totalSales">$0</p>
+
+                <!-- Revenue Chart -->
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <h3>Revenue Overview</h3>
+                            <p>Track your revenue trends over time</p>
+                        </div>
+                        <div class="chart-legend">
+                            <span class="legend-item">
+                                <span class="legend-color" style="background: #6366f1;"></span>
+                                Total Revenue
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-color" style="background: #8b5cf6;"></span>
+                                MRR
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-color" style="background: #ec4899;"></span>
+                                One-time Revenue
+                            </span>
                         </div>
                     </div>
-                    <div class="kpi-card">
-                        <div class="kpi-icon"><i class="fas fa-users"></i></div>
-                        <div class="kpi-content">
-                            <h4>Total Customers</h4>
-                            <p id="totalCustomers">0</p>
+                    <div class="chart-body">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Customer Growth & Marketing -->
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <h3>Customer Acquisition</h3>
+                                <p>New vs churned customers</p>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="customerAcquisitionChart"></canvas>
                         </div>
                     </div>
-                    <div class="kpi-card">
-                        <div class="kpi-icon"><i class="fas fa-star"></i></div>
-                        <div class="kpi-content">
-                            <h4>Average Rating</h4>
-                            <p id="avgRating">0.0</p>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <h3>Acquisition Sources</h3>
+                                <p>Where your customers come from</p>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="acquisitionSourcesChart"></canvas>
                         </div>
                     </div>
                 </div>
-                <div class="charts-grid">
-                    <div class="chart-card">
-                        <h3>Sales Overview</h3>
-                        <canvas id="salesChart"></canvas>
+
+                <!-- Top Products & Recent Transactions -->
+                <div class="tables-row">
+                    <div class="table-card">
+                        <div class="table-header">
+                            <h3>Top Products</h3>
+                            <button class="btn-link">View All</button>
+                        </div>
+                        <div class="table-body">
+                            <table id="topProductsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th>Revenue</th>
+                                        <th>Units</th>
+                                        <th>% of Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
                     </div>
-                    <div class="chart-card">
-                        <h3>Customer Growth</h3>
-                        <canvas id="customersChart"></canvas>
+
+                    <div class="table-card">
+                        <div class="table-header">
+                            <h3>Recent Transactions</h3>
+                            <button class="btn-link">View All</button>
+                        </div>
+                        <div class="table-body">
+                            <table id="recentTransactionsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Product</th>
+                                        <th>Amount</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
                     </div>
-                    <div class="chart-card">
-                        <h3>Review Ratings</h3>
-                        <canvas id="reviewsChart"></canvas>
+                </div>
+
+                <!-- Conversion Funnel -->
+                <div class="chart-card full-width">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <h3>Conversion Funnel</h3>
+                            <p>Track your customer journey from visitor to customer</p>
+                        </div>
+                    </div>
+                    <div class="funnel-container">
+                        <div class="funnel-stage" data-stage="visitors">
+                            <div class="funnel-bar" style="width: 100%;">
+                                <span class="funnel-label">Visitors</span>
+                                <span class="funnel-value">24,521</span>
+                            </div>
+                        </div>
+                        <div class="funnel-stage" data-stage="leads">
+                            <div class="funnel-bar" style="width: 75%;">
+                                <span class="funnel-label">Leads</span>
+                                <span class="funnel-value">18,391</span>
+                                <span class="funnel-rate">75%</span>
+                            </div>
+                        </div>
+                        <div class="funnel-stage" data-stage="prospects">
+                            <div class="funnel-bar" style="width: 45%;">
+                                <span class="funnel-label">Prospects</span>
+                                <span class="funnel-value">11,034</span>
+                                <span class="funnel-rate">60%</span>
+                            </div>
+                        </div>
+                        <div class="funnel-stage" data-stage="customers">
+                            <div class="funnel-bar" style="width: 20%;">
+                                <span class="funnel-label">Customers</span>
+                                <span class="funnel-value">4,904</span>
+                                <span class="funnel-rate">44%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div class="content" data-section="analytics">
+                <div class="section-header">
+                    <h2>Analytics</h2>
+                    <p>Detailed performance metrics and insights</p>
+                </div>
+                <div class="analytics-grid">
+                    <div class="chart-card analytics-chart-card">
+                        <h3>Traffic Overview</h3>
+                        <div class="analytics-chart-container">
+                            <canvas id="trafficChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card analytics-chart-card">
+                        <h3>Bounce Rate</h3>
+                        <div class="analytics-chart-container">
+                            <canvas id="bounceRateChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div class="content" data-section="reports">
+                <div class="section-header">
+                    <h2>Reports</h2>
+                    <p>Generate and download comprehensive reports</p>
+                </div>
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <i class="fas fa-file-pdf"></i>
+                        <h4>Monthly Revenue Report</h4>
+                        <p>Complete revenue analysis for the month</p>
+                        <button class="btn-primary">Download</button>
+                    </div>
+                    <div class="report-card">
+                        <i class="fas fa-file-excel"></i>
+                        <h4>Customer Report</h4>
+                        <p>Customer acquisition and retention data</p>
+                        <button class="btn-primary">Download</button>
+                    </div>
+                    <div class="report-card">
+                        <i class="fas fa-file-alt"></i>
+                        <h4>Marketing Report</h4>
+                        <p>Marketing campaign performance metrics</p>
+                        <button class="btn-primary">Download</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Section -->
+            <div class="content" data-section="customers">
+                <div class="section-header">
+                    <h2>Customer Management</h2>
+                    <p>View and manage your customer base</p>
+                </div>
+                <div class="table-card full-width">
+                    <div class="table-header">
+                        <h3>All Customers</h3>
+                        <div class="table-actions">
+                            <input type="text" placeholder="Search customers..." class="search-input" id="customerSearch">
+                            <button class="btn-primary">Add Customer</button>
+                        </div>
+                    </div>
+                    <div class="table-body">
+                        <table id="allCustomersTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Sign-up Date</th>
+                                    <th>Total Spent</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="content" data-section="settings">
+                <div class="section-header">
+                    <h2>Settings</h2>
+                    <p>Manage your dashboard preferences</p>
+                </div>
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Profile Settings</h3>
+                        <div class="form-group">
+                            <label>Business Name</label>
+                            <input type="text" value="Daniel Adeleye Business" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" value="daniel@example.com" class="form-input">
+                        </div>
+                        <button class="btn-primary">Save Changes</button>
+                    </div>
+                    <div class="settings-card">
+                        <h3>Notifications</h3>
+                        <div class="toggle-group">
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                                <span>Email Notifications</span>
+                            </label>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                                <span>Push Notifications</span>
+                            </label>
+                            <label class="toggle">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                                <span>Weekly Reports</span>
+                            </label>
+                        </div>
                     </div>
                 </div>
             </div>
         </main>
     </div>
-    <footer class="footer">
-        <p>&copy; 2026 Daniel Adeleye Dashboard. All rights reserved.</p>
-    </footer>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>
