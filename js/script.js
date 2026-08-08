@@ -15,6 +15,46 @@ const contents = document.querySelectorAll('.content');
 
 // Chart instances
 let charts = {};
+let currentSection = 'overview';
+
+const sectionChartMap = {
+    overview: [
+        'revenue',
+        'customerAcquisition',
+        'acquisitionSources',
+        'revenueSparkline',
+        'customersSparkline',
+        'mrrSparkline',
+        'retentionSparkline',
+        'aovSparkline',
+        'nrrSparkline'
+    ],
+    analytics: ['traffic', 'bounceRate'],
+    customers: [],
+    reports: [],
+    settings: []
+};
+
+function destroyChartsForSection(section) {
+    const chartKeys = sectionChartMap[section];
+    if (!chartKeys) return;
+
+    chartKeys.forEach(key => {
+        if (charts[key]) {
+            charts[key].destroy();
+            delete charts[key];
+        }
+    });
+}
+
+function destroyAllCharts() {
+    Object.keys(charts).forEach(key => {
+        if (charts[key]) {
+            charts[key].destroy();
+            delete charts[key];
+        }
+    });
+}
 
 // ============================================
 // THEME MANAGEMENT
@@ -84,6 +124,11 @@ function closeSidebarOnMobile() {
 // NAVIGATION
 // ============================================
 function switchSection(section) {
+    if (section === currentSection) {
+        return;
+    }
+
+    destroyChartsForSection(currentSection);
     contents.forEach(content => content.classList.remove('active'));
     navLinks.forEach(link => link.classList.remove('active'));
     
@@ -107,6 +152,7 @@ function switchSection(section) {
         activeLink.classList.add('active');
     }
     
+    currentSection = section;
     closeSidebarOnMobile();
 }
 
@@ -767,11 +813,8 @@ function getChartOptions(yAxisLabel) {
 // DATA UPDATE
 // ============================================
 function updateDashboardData(range) {
-    // Destroy existing charts
-    Object.values(charts).forEach(chart => {
-        if (chart) chart.destroy();
-    });
-    charts = {};
+    // Destroy existing charts before rebuilding the visible section.
+    destroyAllCharts();
     
     // Reload current section
     const activeSection = document.querySelector('.content.active');
@@ -844,7 +887,9 @@ function setupEventListeners() {
         clearTimeout(resizeTimeout);
         resizeTimeout = setTimeout(() => {
             Object.values(charts).forEach(chart => {
-                if (chart) chart.resize();
+                if (chart && chart.canvas && chart.canvas.closest('.content.active')) {
+                    chart.resize();
+                }
             });
         }, 250);
     });
